@@ -37,7 +37,25 @@ mint_ascii = """
 """
 
 kali_ascii = """
-
+  ----------
+         ----ccc0xc,.
+         ..""...""'lx0c.
+  _____------------"":ld;
+            c";;;:::;,,..x,
+        .."'''.           0Xx0c;,..   ...
+    ----               ,O0NKc;lx00ccd;;.;.,,
+                     Omo                  :dd0.
+                    d,MC                     :00;
+                    0M.;                      .:0c.
+                     ;Wd
+                      ;Xc0
+                       ,cd000d::,.
+                            ..,':;xd00dl::.,
+                                      .::d0c..,,.
+                                           .:d   .::.
+                                            'd,    .;;,
+                                              ;l      .,
+                                               c        .
 """
 
 windows_ascii = r"""
@@ -53,13 +71,10 @@ E($@~E:+-&7   E($@~E:+-&7
 """
 
 other_ascii = r"""
-NOT SUPPORTED OS
-NOT SUPPORTED OS
-NOT SUPPORTED OS
-NOT SUPPORTED OS
-NOT SUPPORTED OS
-NOT SUPPORTED OS
-NOT SUPPORTED OS
+ NOT
+  SUPPORTED
+   YOUR
+    OS
 """
 
 def get_os_name():
@@ -249,6 +264,29 @@ elif get_os_name() == "linux" and distro.id() == "arch":
 
 elif get_os_name() == "linux" and distro.id() == "mint":
     art_lines = mint_ascii.strip().splitlines()
+    max_width = max(len(line) for line in art_lines)
+
+    ART_COLOR = Fore.LIGHTGREEN_EX
+    LABEL_COLOR = Fore.CYAN
+    RESET = Style.RESET_ALL
+
+    for i in range(max(len(art_lines), len(info_text))):
+        art_line = art_lines[i] if i < len(art_lines) else " " * max_width
+        info_line = info_text[i] if i < len(info_text) else ""
+
+        if ":" in info_line:
+            key, value = info_line.split(":", 1)
+            info_colored = f"{LABEL_COLOR}{key}:{RESET}{value}"
+        else:
+            info_colored = info_line
+
+        print(f"{ART_COLOR}{art_line:<{max_width}}{RESET}   {info_colored}")
+
+    print("\n                          ", Fore.RED + "##", Fore.YELLOW + "##", Fore.GREEN + "##", Fore.CYAN + "##", Fore.LIGHTBLACK_EX + "##")
+    print("                          ", Fore.LIGHTWHITE_EX + "##", Fore.LIGHTGREEN_EX + "##", Fore.LIGHTRED_EX + "##", Fore.MAGENTA + "##", Fore.BLUE + "##")
+    print(Fore.RESET)
+elif get_os_name() == "linux" and distro.id() == "kali":
+    art_lines = kali_ascii.strip().splitlines()
     max_width = max(len(line) for line in art_lines)
 
     ART_COLOR = Fore.LIGHTGREEN_EX
