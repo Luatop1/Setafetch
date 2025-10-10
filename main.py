@@ -36,6 +36,20 @@ mint_ascii = """
      jjjjjjjjjjjjjjjjjjjjjj
 """
 
+debian_ascii = r"""
+    ._,met$$$$$$$$$gg.
+   ,g00000000000000000P.
+  ,pS                 $$$
+  f0        #gg.       ££b
+  $$       $$         %b$
+   00.     $%        ###
+    00\      $$$b&&3._
+      .00.
+        .bb
+          ..b
+            .--@.__
+"""
+
 kali_ascii = """
   ----------
          ----ccc0xc,.
@@ -58,6 +72,21 @@ kali_ascii = """
                                                c        .
 """
 
+fedora_ascii = """
+                 .dll.
+              kOWM00KCMMk
+             MK.       .MM;
+             MK
+             MK
+      .xcccc MKccc
+    0XMCCGJ: MKmmc
+   MK.       MK
+  MK        .MK
+  MK       .MK
+    GHdNKGGJ
+      .dl.
+"""
+
 windows_ascii = r"""
 &*~##`+=()s   &*~##`+=()s
 %$*Q~D({$¬*   %$*Q~D({$¬*
@@ -71,10 +100,10 @@ E($@~E:+-&7   E($@~E:+-&7
 """
 
 other_ascii = r"""
- NOT
-  SUPPORTED
-   YOUR
-    OS
+     NOT
+  SUPPORTING
+     YOUR
+      OS
 """
 
 def get_os_name():
@@ -285,11 +314,12 @@ elif get_os_name() == "linux" and distro.id() == "mint":
     print("\n                          ", Fore.RED + "##", Fore.YELLOW + "##", Fore.GREEN + "##", Fore.CYAN + "##", Fore.LIGHTBLACK_EX + "##")
     print("                          ", Fore.LIGHTWHITE_EX + "##", Fore.LIGHTGREEN_EX + "##", Fore.LIGHTRED_EX + "##", Fore.MAGENTA + "##", Fore.BLUE + "##")
     print(Fore.RESET)
+
 elif get_os_name() == "linux" and distro.id() == "kali":
     art_lines = kali_ascii.strip().splitlines()
     max_width = max(len(line) for line in art_lines)
 
-    ART_COLOR = Fore.LIGHTGREEN_EX
+    ART_COLOR = Fore.MAGENTA
     LABEL_COLOR = Fore.CYAN
     RESET = Style.RESET_ALL
 
@@ -308,6 +338,55 @@ elif get_os_name() == "linux" and distro.id() == "kali":
     print("\n                          ", Fore.RED + "##", Fore.YELLOW + "##", Fore.GREEN + "##", Fore.CYAN + "##", Fore.LIGHTBLACK_EX + "##")
     print("                          ", Fore.LIGHTWHITE_EX + "##", Fore.LIGHTGREEN_EX + "##", Fore.LIGHTRED_EX + "##", Fore.MAGENTA + "##", Fore.BLUE + "##")
     print(Fore.RESET)
+
+elif get_os_name() == "linux" and distro.id() == "debian":
+    art_lines = debian_ascii.strip().splitlines()
+    max_width = max(len(line) for line in art_lines)
+
+    ART_COLOR = Fore.RED
+    LABEL_COLOR = Fore.CYAN
+    RESET = Style.RESET_ALL
+
+    for i in range(max(len(art_lines), len(info_text))):
+        art_line = art_lines[i] if i < len(art_lines) else " " * max_width
+        info_line = info_text[i] if i < len(info_text) else ""
+
+        if ":" in info_line:
+            key, value = info_line.split(":", 1)
+            info_colored = f"{LABEL_COLOR}{key}:{RESET}{value}"
+        else:
+            info_colored = info_line
+
+        print(f"{ART_COLOR}{art_line:<{max_width}}{RESET}   {info_colored}")
+
+    print("\n                          ", Fore.RED + "##", Fore.YELLOW + "##", Fore.GREEN + "##", Fore.CYAN + "##", Fore.LIGHTBLACK_EX + "##")
+    print("                          ", Fore.LIGHTWHITE_EX + "##", Fore.LIGHTGREEN_EX + "##", Fore.LIGHTRED_EX + "##", Fore.MAGENTA + "##", Fore.BLUE + "##")
+    print(Fore.RESET)
+
+elif get_os_name() == "linux" and distro.id() == "fedora":
+    art_lines = debian_ascii.strip().splitlines()
+    max_width = max(len(line) for line in art_lines)
+
+    ART_COLOR = Fore.MAGENTA
+    LABEL_COLOR = Fore.CYAN
+    RESET = Style.RESET_ALL
+
+    for i in range(max(len(art_lines), len(info_text))):
+        art_line = art_lines[i] if i < len(art_lines) else " " * max_width
+        info_line = info_text[i] if i < len(info_text) else ""
+
+        if ":" in info_line:
+            key, value = info_line.split(":", 1)
+            info_colored = f"{LABEL_COLOR}{key}:{RESET}{value}"
+        else:
+            info_colored = info_line
+
+        print(f"{ART_COLOR}{art_line:<{max_width}}{RESET}   {info_colored}")
+
+    print("\n                          ", Fore.RED + "##", Fore.YELLOW + "##", Fore.GREEN + "##", Fore.CYAN + "##", Fore.LIGHTBLACK_EX + "##")
+    print("                          ", Fore.LIGHTWHITE_EX + "##", Fore.LIGHTGREEN_EX + "##", Fore.LIGHTRED_EX + "##", Fore.MAGENTA + "##", Fore.BLUE + "##")
+    print(Fore.RESET)
+
 else:
     art_lines = other_ascii.strip().splitlines()
     max_width = max(len(line) for line in art_lines)
